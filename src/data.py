@@ -48,10 +48,19 @@ class Vocab:
 
     def encode(self, text: str, max_len: int) -> Tuple[torch.Tensor, torch.Tensor]:
         toks = simple_tokenize(text)
-        ids = [self.stoi.get(tok, self.unk_id) for tok in toks][:max_len]
+
+        # Prevent zero-length sequences (pack_padded_sequence requires lengths > 0)
+        if len(toks) == 0:
+            ids = [self.unk_id]
+        else:
+            ids = [self.stoi.get(tok, self.unk_id) for tok in toks]
+
+        ids = ids[:max_len]
         length = len(ids)
+
         if length < max_len:
             ids = ids + [self.pad_id] * (max_len - length)
+
         return torch.tensor(ids, dtype=torch.long), torch.tensor(length, dtype=torch.long)
 
 
