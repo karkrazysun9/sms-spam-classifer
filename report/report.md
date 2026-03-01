@@ -20,6 +20,9 @@ SMS spam can include scams/phishing and causes real harm (lost time, security ri
 ### 1.3 Dataset source and description
 Dataset: UCI “SMS Spam Collection” dataset (ham/spam labeled SMS messages).
 
+Source URL (direct download):
+https://archive.ics.uci.edu/ml/machine-learning-databases/00228/smsspamcollection.zip
+
 Dataset size and balance:
 - Total: 5,574 messages
 - ham: 4,827 (86.60%)
@@ -65,7 +68,7 @@ Hyperparameters:
 - Learning rate: 1e-3
 - Batch size: 64
 - Epochs requested: 10
-- Early stopping: enabled (triggered during training)
+- Early stopping: patience=3, monitored on validation F1
 - Gradient clipping: max_norm = 1.0
 - Vocab settings: min_freq = 2, max_vocab_size = 20,000
 - Max sequence length: 64
@@ -89,9 +92,10 @@ Interpretation:
 ### 3.2 Confusion matrix
 Confusion matrix (rows = true label, columns = predicted label):
 
-              pred_ham   pred_spam
-true_ham          481        2
-true_spam           4       71
+|            | pred_ham | pred_spam |
+|------------|----------|-----------|
+| true_ham   | 481      | 2         |
+| true_spam  | 4        | 71        |
 
 Interpretation:
 - False positives = 2 (ham predicted as spam).
